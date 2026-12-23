@@ -1,0 +1,4 @@
+const C='bm-v16';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon.png','css/stil.css','css/Manrope_400Regular.ttf','css/Manrope_700Bold.ttf','js/icerik.js','js/veri.js','js/motor.js','js/hesap.js','js/rozet.js','js/basarim.js','js/rekor.js','js/maskot.js','js/odul.js','js/oturum.js','js/analiz.js','js/takvim.js','js/ekran-ana.js','js/gecmis.js','js/profil.js','js/ekranlar.js','js/uygulama.js']))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^bm-v[0-9]+$/.test(x)&&x!=C).map(x=>caches.delete(x))))));
+self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request))));

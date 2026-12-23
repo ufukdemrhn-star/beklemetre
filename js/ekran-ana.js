@@ -1,0 +1,22 @@
+const KRIZ=[[0,'Normal Bekleme'],[15,'Gecikme Tespit Edildi'],[30,'Operasyonel Aksaklık'],[60,'Kritik Bekleme'],[120,'Ekonomik Kriz'],[240,'Olağanüstü Hal'],[480,'Ulusal Bekleme Krizi']];
+const halka=(ic)=>`<div class="halka-kutu"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="114" class="tik" pathLength="120"/><circle cx="120" cy="120" r="102" class="iz"/><circle id="ilerle" cx="120" cy="120" r="102" class="dolum" pathLength="100"/></svg>${ic}</div>`;
+const yuzde=(a,b,c)=>Math.max(0,Math.min(1,(a-b)/(c-b)))*100;
+function rutbeKart(T){const r=rank(T),n=R[r+1];return `<div class="c badge">${icon(r,60)}<div class="esnek"><b>${R[r][1]}</b><div class="cubuk"><i id="rcubuk" style="width:${n?yuzde(T,R[r][0]*H,n[0]*H):100}%"></i></div><small id="rkalan">${n?`${n[1]}: ${sure(n[0]*H-T)} kaldı`:'En yüksek rütbe'}</small></div></div>`}
+function anaEkran(){const T=toplam(),b=gunVeri()[new Date().toDateString()],rk=Math.max(0,...D.log.map(x=>x.sn));
+return `<header><h1>${glyph(0,27)} Beklemetre</h1><button aria-label="Ayarlar" onclick="tab=4;draw()">${glyph(5)}</button></header><div class="welcome">${maskot(0)}<p>${selam()}</p></div>${halka('<button id="big" onclick="basla()">'+glyph(8,30)+'BEKLE<small>Oturumu başlat</small></button>')}${rutbeKart(T)}<div class="c"><small>Bugün</small><b>${b?`${sure(b.sn)} bekleme, ${tl(b.tl)} kayıp`:'Henüz kayıp yok. Sistem tetikte.'}</b></div>${kartlar([['Toplam süre',sure(T)],['Ekonomik kayıp',tl(kayip())],['Oturum',D.log.length],['Kişisel rekor',sure(rk)]])}${seriKart()}`}
+function aktifEkran(){return `<h1 id="ciddi"></h1>${halka('<div class="orta"><span id="t"></span><small id="yz"></small></div>')}<p id="sonraki"></p><div id="tl" class="taksi" role="text"></div><small>Saatlik tarife: ${tl(rate(D.aktif)*H)}. Başlangıç: ${new Date(D.aktif.bas).toLocaleTimeString('tr-TR')}</small>${mk(el())}<p id="rekor"></p><div id="kazanilan" class="serit"></div><div id="rkart"></div>${dugme('bitir(true)','<b>NİHAYET GELDİ</b>','mt ana')}${dugme('bitir(false)','Beklemekten Vazgeçtim')}`}
+// Taksimetre: her rakam kendi makarasında döner
+function taksi(kutu,metin){const sablon=metin.replace(/\d/g,'0');if(kutu.dataset.s!=sablon){kutu.dataset.s=sablon;kutu.innerHTML=[...metin].map(c=>/\d/.test(c)?`<span class="makara"><span>${[0,1,2,3,4,5,6,7,8,9].join('<br>')}</span></span>`:`<span>${c}</span>`).join('')}
+const m=kutu.querySelectorAll('.makara>span');[...metin.replace(/\D/g,'')].forEach((d,i)=>m[i].style.transform=`translateY(${-d*1.2}em)`);kutu.setAttribute('aria-label',metin)}
+function guncelle(s){const k=KRIZ.filter(x=>s>=x[0]*60).length-1,n=A[D.aktif.n],once=D.aktif.n?A[D.aktif.n-1][0]*60:0,p=n?yuzde(s,once,n[0]*60):100,t=$('#t');
+if(Date.now()<D.aktif.bas){$('#ciddi').textContent='Cihaz saati geri alınmış';return}
+document.body.dataset.kriz=k;$('#ciddi').textContent=KRIZ[k][1];
+t.textContent=sure(s);t.style.fontSize=sure(s).length>8?'32px':'40px';
+$('#ilerle').style.strokeDashoffset=100-p;$('#yz').textContent=`%${Math.floor(p)}`;
+$('#sonraki').textContent=n?`${n[1]} başarımına ${sure(n[0]*60-s)}`:'Tüm anlık başarımlar açıldı.';
+taksi($('#tl'),tl(s*rate(D.aktif)));
+const rk=Math.max(0,...D.log.map(x=>x.sn));$('#rekor').textContent=!rk?'İlk beklemeniz başlangıç rekoru olacak.':s<=rk?`Kişisel rekorunuza ${sure(rk-s)} kaldı.`:'Kişisel rekor aşıldı.';
+const kz=$('#kazanilan');if(kz.dataset.n!=D.aktif.n){kz.dataset.n=D.aktif.n;kz.innerHTML=A.slice(0,D.aktif.n).map((a,i)=>anlikIkon(i,44)).join('')}
+const T=toplam()+s,r=rank(T),box=$('#rkart'),nxt=R[r+1];
+if(box.dataset.rank!=r){box.dataset.rank=r;box.innerHTML=rutbeKart(T)}
+else if(nxt){$('#rcubuk').style.width=yuzde(T,R[r][0]*H,nxt[0]*H)+'%';$('#rkalan').textContent=nxt[1]+' · '+sure(nxt[0]*H-T)+' kaldı'}}
