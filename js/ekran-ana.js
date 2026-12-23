@@ -3,8 +3,22 @@ const halka=(ic)=>`<div class="halka-kutu"><svg viewBox="0 0 240 240"><circle cx
 const yuzde=(a,b,c)=>Math.max(0,Math.min(1,(a-b)/(c-b)))*100;
 function rutbeKart(T){const r=rank(T),n=R[r+1];return `<div class="c badge">${icon(r,60)}<div class="esnek"><b>${R[r][1]}</b><div class="cubuk"><i id="rcubuk" style="width:${n?yuzde(T,R[r][0]*H,n[0]*H):100}%"></i></div><small id="rkalan">${n?`${n[1]}: ${sure(n[0]*H-T)} kaldı`:'En yüksek rütbe'}</small></div></div>`}
 function anaEkran(){const T=toplam(),b=gunVeri()[new Date().toDateString()],rk=Math.max(0,...D.log.map(x=>x.sn));
-return `<header><h1>${glyph(0,27)} Beklemetre</h1><button aria-label="Ayarlar" onclick="tab=4;draw()">${glyph(5)}</button></header><div class="welcome">${maskot(0)}<p>${selam()}</p></div>${halka('<button id="big" onclick="basla()">'+glyph(8,30)+'BEKLE<small>Oturumu başlat</small></button>')}${rutbeKart(T)}<div class="c"><small>Bugün</small><b>${b?`${sure(b.sn)} bekleme, ${tl(b.tl)} kayıp`:'Henüz kayıp yok. Sistem tetikte.'}</b></div>${kartlar([['Toplam süre',sure(T)],['Ekonomik kayıp',tl(kayip())],['Oturum',D.log.length],['Kişisel rekor',sure(rk)]])}${seriKart()}`}
-function aktifEkran(){return `<h1 id="ciddi"></h1>${halka('<div class="orta"><span id="t"></span><small id="yz"></small></div>')}<p id="sonraki"></p><div id="tl" class="taksi" role="text"></div><small>Saatlik tarife: ${tl(rate(D.aktif)*H)}. Başlangıç: ${new Date(D.aktif.bas).toLocaleTimeString('tr-TR')}</small>${mk(el())}<p id="rekor"></p><div id="kazanilan" class="serit"></div><div id="rkart"></div>${dugme('bitir(true)','<b>NİHAYET GELDİ</b>','mt ana')}${dugme('bitir(false)','Beklemekten Vazgeçtim')}`}
+const days=seri();
+return `${barTop(false)}
+<div class="welcome">${maskot(0)}<p>${selam()}</p></div>
+<div class="dial">${halka('<button id="big" onclick="basla()">'+glyph(8,27)+'BEKLE<small>Oturumu başlat</small></button>')}</div>
+<div class="today"><span>Bugün · ${b?sure(b.sn)+' / '+tl(b.tl):'Henüz kayıp yok'}</span><button onclick="tab=2;kol=3;draw()" aria-label="Seri ayrıntıları">${alev(days.simdi,23)}${days.simdi} gün</button></div>
+${rutbeKart(T)}
+${kartlar([['Toplam süre',sure(T)],['Ekonomik kayıp',tl(kayip())],['Oturum',D.log.length],['Kişisel rekor',sure(rk)]])}`}
+function barTop(active){
+return `<header>${active?'<h1 id="ciddi"></h1>':'<h1>'+glyph(0,24)+' Beklemetre</h1>'}<button aria-label="Profil ve ayarlar" onclick="tab=4;draw()">${glyph(4,22)}</button></header>`}
+function aktifEkran(){return `${barTop(true)}
+<div class="dial">${halka('<div class="orta"><span id="t"></span><small id="yz"></small></div>')}</div>
+<p id="sonraki"></p><div id="tl" class="taksi" role="text"></div>
+<small>${tl(rate(D.aktif)*H)} / saat · Başlangıç ${new Date(D.aktif.bas).toLocaleTimeString('tr-TR')}</small>
+<div class="live">${mk(el())}<div><p id="rekor"></p><div id="kazanilan" class="serit"></div></div></div>
+<div id="rkart"></div>
+<div class="finish">${dugme('bitir(true)','NİHAYET GELDİ','ana')}${dugme('bitir(false)','Vazgeçtim','cancel')}</div>`}
 // Taksimetre: her rakam kendi makarasında döner
 function taksi(kutu,metin){const sablon=metin.replace(/\d/g,'0');if(kutu.dataset.s!=sablon){kutu.dataset.s=sablon;kutu.innerHTML=[...metin].map(c=>/\d/.test(c)?`<span class="makara"><span>${[0,1,2,3,4,5,6,7,8,9].join('<br>')}</span></span>`:`<span>${c}</span>`).join('')}
 const m=kutu.querySelectorAll('.makara>span');[...metin.replace(/\D/g,'')].forEach((d,i)=>m[i].style.transform=`translateY(${-d*1.2}em)`);kutu.setAttribute('aria-label',metin)}

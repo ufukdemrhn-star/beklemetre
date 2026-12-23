@@ -32,3 +32,20 @@ tick();assert.equal(D.aktif.n,1);assert.equal(queue.length,0)
 const document={hidden:true};sayac();assert.equal(sayacNo,undefined)
 document.hidden=false;D.aktif=null;sayac();assert.equal(sayacNo,undefined)
 console.log('PASS')
+assert(anaEkran().includes('Profil ve ayarlar'))
+D.aktif=active
+assert(aktifEkran().includes('Profil ve ayarlar'))
+assert(profilEkran().includes('backupStatus'))
+const copies=[]
+snapshot=(log,label)=>{if(log.length)copies.push(log)}
+protectChanges([row],[])
+assert.deepEqual(copies.pop(),[row])
+const changed={...row,sn:10}
+protectChanges([row],[changed])
+assert.deepEqual(copies.splice(0),[[row],[changed]])
+protectChanges([row],[row])
+assert.equal(copies.length,0)
+protectChanges([row],[changed,row])
+assert.deepEqual(copies.splice(0),[[changed,row]])
+assert(profilEkran().includes('Geçmişi kurtar'))
+console.log('History checks passed')

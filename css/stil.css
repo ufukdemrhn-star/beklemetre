@@ -183,3 +183,63 @@ main,.c,.esnek,.g>*{min-width:0;overflow-wrap:anywhere}
  #mk .mas{width:68px}
 }
 @media(max-height:700px){.halka-kutu{width:min(218px,76vw)}#t{font-size:27px!important}}
+body.home{padding:0 14px;display:flex;flex-direction:column;height:100vh;height:100dvh}
+.home #m{display:flex;flex-direction:column;flex:1 0 auto;width:100%;padding-top:max(4px,env(safe-area-inset-top));gap:clamp(4px,1dvh,11px);padding-bottom:8px}
+.home #n{position:static;flex:none;width:calc(100% + 28px);align-self:center;margin:0 -14px;padding-top:3px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+.home nav button{padding:5px 0}
+.home #m>*{margin:0;animation:none}
+.home header h1{font-size:21px;margin:0}
+.home header button{padding:0}
+.home .welcome{align-self:center}
+.home .welcome .mas,.home #mk .mas{width:clamp(42px,7dvh,64px);margin:0}
+.home .welcome p,.home #sonraki,.home #rekor{font-size:13px}
+.home .dial{flex:1 0 145px;display:grid;place-items:center;container-type:size}
+.home .halka-kutu{width:min(96cqmin,312px);margin:0}
+.home #big{font-size:clamp(19px,12cqmin,36px);padding:0}
+.home #big small{font-size:clamp(10px,5cqmin,14px)}
+.home #t{font-size:min(13cqmin,38px)!important}
+.home .today,.home .today button,.home .live,.home .finish{display:flex;align-items:center;gap:8px}
+.home .today{justify-content:space-between;font-size:12px;font-weight:700}
+.home .today button{width:auto;white-space:nowrap;min-height:38px;padding:4px 10px}
+.home .c{margin:0;padding:9px 12px;border-radius:16px}
+.home .badge svg{width:44px;height:44px}
+.home .cubuk{margin:3px 0}
+.home .g{gap:6px}
+.home .g b{font-size:17px;margin-top:2px}
+.home .g small,.home small{font-size:12px}
+.home .live{justify-content:center}
+.home #mk{flex:none}
+.home #mk small{display:none}
+.home .live>div:last-child{min-width:0}
+.home .serit svg{width:28px;height:28px}
+.home .finish button{padding:10px 4px;min-height:48px;font-size:15px}
+.home .finish .ana{width:60%}
+.home .finish .cancel{width:40%}
+.home .taksi{font-size:clamp(22px,4dvh,35px)}
+@media(max-height:650px){
+.home #m{gap:3px}
+.home .c{padding:5px 9px}
+.home .g b{font-size:15px}
+.home .welcome .mas,.home #mk .mas{width:36px}
+.home .welcome p,.home #rekor{font-size:11px}
+.home .dial{flex-basis:130px}
+.home #big svg{display:none}
+}
+@media(orientation:landscape) and (max-height:510px) and (min-width:620px){
+body.home{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+.home #m{max-width:900px;display:grid;grid-template-columns:35% 1fr;grid-auto-rows:auto;gap:3px 12px;align-content:center}
+.home #m>.dial{grid-column:1;grid-row:1/span 8;align-self:stretch}
+.home #m>:not(.dial){grid-column:2}
+.home #n{width:100%;margin:0}
+.home #n button{display:flex;align-items:center;justify-content:center;gap:5px}
+.home #n svg{margin:0;width:18px}
+.home #m .welcome,.home #m .live{min-height:32px}
+.home .c{padding:3px 7px}
+.home .g .c{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.home .g b{font-size:12px}
+.home .g small{font-size:10px}
+.home .g svg{display:none}
+.home #m header button,.home .today button{min-height:32px;height:32px}
+.home .finish button{min-height:38px;padding:6px}
+}
+@supports not (width:1cqmin){.home .halka-kutu{width:min(36vh,65vw,260px)}}

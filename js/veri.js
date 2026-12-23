@@ -34,11 +34,20 @@ try{if(!v||v.log.length<d.log.length)localStorage.setItem('bm_bozuk',ham);
 else if(!d.surum&&!localStorage.getItem('bm_v1'))localStorage.setItem('bm_v1',ham)}catch(e){salt=true}
 if(v){D=v;}else{salt=true;alert('Kayıtlar okunamadı. Üzerine yazılmaması için kayıt durduruldu.')}}
 // Her değişiklik güncel veriyi okur, uygular, yazar (sekmeler birbirini ezmez)
-function degistir(fn){veriYukle();const once=JSON.stringify(D);if(salt){alert('Kayıt yapılamıyor.');return false}
+function degistir(fn,protect=true){veriYukle();const once=JSON.stringify(D);if(salt){alert('Kayıt yapılamıyor.');return false}
 if(fn(D)===false)return false;
-try{localStorage.setItem(ANAHTAR,JSON.stringify(D));return true}catch(e){D=JSON.parse(once);alert('Kayıt yapılamadı. Depolama alanını kontrol edin.');return false}}
+try{localStorage.setItem(ANAHTAR,JSON.stringify(D));if(protect)protectChanges(JSON.parse(once).log,D.log);return true}catch(e){D=JSON.parse(once);alert('Kayıt yapılamadı. Depolama alanını kontrol edin.');return false}}
 function indir(t,ad,tip){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:tip}));a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-const yedek=()=>indir(JSON.stringify(D),'beklemetre-yedek.json','application/json');
+function yedek(){
+ const now=Date.now()
+ indir(JSON.stringify(D),'Beklemetre-'+new Date(now).toISOString().slice(0,16).replace(/:/g,'-')+'Z.json','application/json')
+ try{localStorage.setItem('bm_export',String(now))}catch{}
+ const status=$('#backupStatus');if(status)status.textContent=backupStatus()
+}
+function backupStatus(){
+ let last=0;try{last=Number(localStorage.getItem('bm_export'))}catch{}
+ return (last?'Son indirme isteği · '+new Date(last).toLocaleString('tr-TR'):'Henüz yedek istenmedi.')+' Dosyayı iCloud Drive gibi ayrı bir konumda saklayın. Yedek maaş ve profil bilgilerini de içerir.'
+}
 const hucre=s=>'"'+String(s||'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
 const csv=()=>indir('\ufeffbaslangic;sure_sn;kayip_tl;maas;haftalik_saat;durum;not\n'+D.log.map(x=>[new Date(x.bas).toISOString(),x.sn,(x.sn*rate(x)).toFixed(2),x.maas,x.saat,x.geldi?'geldi':'vazgecildi',hucre(x.not)].join(';')).join('\n'),'beklemetre.csv','text/csv');
 async function yukle(f){let v=null;try{v=temizle(JSON.parse(await f.text()),true)}catch(e){}
@@ -49,4 +58,76 @@ if(salt){
  try{localStorage.setItem(ANAHTAR,JSON.stringify(v));salt=false;D=v}catch{return alert('Yedek kaydedilemedi.')}
 }else if(!degistir(d=>{if(d.aktif)return false;D=v}))return
 draw();sayac()}
-function sifirla(){if(D.aktif)return alert('Önce aktif oturumu bitirin.');if(confirm('Tüm kayıtlar silinecek. Emin misiniz?')&&confirm('Bu işlem geri alınamaz.')){degistir(d=>{d.log=[]});draw()}}
+function sifirla(){if(D.aktif)return alert('Önce aktif oturumu bitirin.');if(confirm('Tüm kayıtlar silinecek. Emin misiniz?')&&confirm('Yerel geçmiş kopyaları korunacak. Devam edilsin mi?')){degistir(d=>{d.log=[]});draw()}}
+
+let vaultConnection, vaultWarning=false
+function vault(){
+ if(!vaultConnection)vaultConnection=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('beklemetre-history',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('history',{autoIncrement:true})
+  req.onerror=req.onblocked=()=>reject(Error('storage'))
+  req.onsuccess=()=>resolve(req.result)
+ }).catch(e=>{vaultConnection=null;throw e})
+ return vaultConnection
+}
+async function historyStore(action,payload){
+ const db=await vault()
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('history',action==='read'?'readonly':'readwrite')
+  const table=tx.objectStore('history'),rows=[]
+  tx.oncomplete=()=>resolve(rows)
+  tx.onabort=()=>reject(tx.error)
+  if(action==='clear'){table.clear();return}
+  if(action==='write')table.add(payload)
+  const cursor=table.openCursor(null,'prev')
+  cursor.onsuccess=()=>{
+   const item=cursor.result
+   if(!item)return
+   if(rows.length>=12){if(action==='write')item.delete()}
+   else rows.push({...item.value,key:item.key})
+   item.continue()
+  }
+ })
+}
+function snapshot(log,label){
+ if(!log.length||typeof window==='undefined')return
+ const copy=JSON.parse(JSON.stringify(log))
+ historyStore('write',{log:copy,time:Date.now(),label}).then(()=>{vaultWarning=false;listHistory()}).catch(()=>{
+ if(!vaultWarning)alert('Yerel geçmiş kopyası oluşturulamadı. Profil üzerinden JSON yedeği alın.')
+ vaultWarning=true;listHistory()
+ })
+}
+function protectChanges(before,after){
+ if(JSON.stringify(before)===JSON.stringify(after))return
+ if(before.length&&!after.slice(1).every((x,i)=>JSON.stringify(x)===JSON.stringify(before[i])))snapshot(before,'Değişiklik öncesi')
+ else if(before.length&&after.length!==before.length+1)snapshot(before,'Değişiklik öncesi')
+ snapshot(after,'Güncel geçmiş')
+}
+async function listHistory(){
+ const root=$('#copies')
+ if(!root)return
+ try{
+ const rows=await historyStore('read')
+ root.replaceChildren()
+ if(vaultWarning)root.append('Son kopya kaydedilemedi. ')
+ if(!rows.length)root.append('Henüz kopya yok.')
+ for(const row of rows){
+ const btn=document.createElement('button')
+ btn.className='mt'
+ btn.textContent=new Date(row.time).toLocaleString('tr-TR')+' · '+row.log.length+' kayıt · '+row.label
+ btn.onclick=()=>recoverHistory(row)
+ root.append(btn)
+ }
+ }catch{root.textContent='Tarayıcı yerel kopyalara erişemiyor. JSON yedeği kullanın.'}
+}
+function recoverHistory(row){
+ const data=temizle({...bos(),log:row.log},true)
+ if(!data)return alert('Bu kopya doğrulanamadı.')
+ veriYukle()
+ if(D.aktif)return alert('Önce beklemeyi bitirin.')
+ if(!confirm(D.log.length+' kayıt yerine '+data.log.length+' kayıt geri yüklenecek. Profil ve ayarlar korunacak. Devam edilsin mi?'))return
+ if(salt){
+ try{localStorage.setItem(ANAHTAR,JSON.stringify({...D,log:data.log}));salt=false;veriYukle()}catch{return alert('Geri yükleme başarısız.')}
+ }else if(!degistir(d=>{if(d.aktif)return false;d.log=data.log}))return
+ draw();alert('Bekleme geçmişi geri yüklendi.')
+}

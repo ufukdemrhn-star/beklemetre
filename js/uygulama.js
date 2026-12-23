@@ -1,4 +1,5 @@
 veriYukle();draw();sayac();
+if(D.log.length)historyStore("read").then(rows=>{if(!rows.length)snapshot(D.log,"İlk kopya")}).catch(()=>{vaultWarning=true})
 for(const o of ['pageshow','focus'])addEventListener(o,()=>{if(!document.hidden){veriYukle();draw();sayac()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){veriYukle();draw()}sayac()})
 addEventListener('storage',e=>{if(e.key==ANAHTAR||e.key===null){veriYukle();draw();sayac()}});
