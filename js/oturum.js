@@ -4,9 +4,11 @@ const top=toplam(),yr=rank(top+s),er=D.aktif.r??rank(top);if(yr>er&&degistir(d=>
 if(D.aktif?.bas!==start)return;const mk=$('#mk');if(mk&&+mk.dataset.e!=evre(s)){mk.dataset.e=evre(s);mk.innerHTML=maskot(evre(s))+`<small>${EAD[evre(s)]}</small>`}
 if($('#t'))guncelle(s)}
 function basla(){degistir(d=>{if(d.aktif)return false;d.aktif={r:rank(toplam()),bas:Date.now(),maas:d.maas,saat:d.saat,n:0}});draw();sayac()}
-function bitir(geldi){if(!D.aktif)return;const id=D.aktif.bas;tick();if(D.aktif?.bas!==id)return draw();const a=D.aktif,sn=el(),once=ozelDurum(),eskiR=rekorlar(),eskiSeri=seri().en;
+function bitir(geldi){if(!D.aktif)return;const id=D.aktif.bas;tick();if(D.aktif?.bas!==id)return draw();const a=D.aktif,sn=el(),beforeXP=xpInfo(),once=ozelDurum(),eskiR=rekorlar(),eskiSeri=seri().en;
 if(!degistir(d=>{if(!d.aktif||d.aktif.bas!=a.bas)return false;d.log.unshift({bas:a.bas,sn,maas:a.maas,saat:a.saat,geldi});d.aktif=null}))return draw();
-pop(`<h1>Oturum raporu</h1><p>${sure(sn)}<br>Ekonomik kayıp: ${tl(sn*rate(a))}<br>${geldi?'Beklenen kişi teşrif etti.':'Oturumdan vazgeçildi.'}</p>`);
+const afterXP=xpInfo(),earned=Math.max(0,afterXP.xp-beforeXP.xp);
+pop(`<h1>Oturum raporu</h1><p>${sure(sn)}<br>Ekonomik kayıp: ${tl(sn*rate(a))}<br>${geldi?'Beklenen kişi teşrif etti.':'Oturumdan vazgeçildi.'}</p><div class="xp-gain">+${numberTR(earned)} XP</div>${xpMini(afterXP)}${billButton(a)}`,'rapor');
+if(afterXP.level>beforeXP.level)pop(levelScene(beforeXP,afterXP,earned),'seviye');
 rekorOdul(eskiR);
 const durum=ozelDurum(),yeni=OZ.filter(z=>!once[z[0]]&&durum[z[0]]);if(yeni.length)pop(`<div class="halka">${yeni.map(z=>rozet(z[4],'#d9a520',80)).join('')}</div><h1>${yeni.length>1?yeni.length+' özel başarım':yeni[0][1]}</h1><p>${yeni.map(z=>z[1]).join(', ')}</p>`,'ozel');
 for(const[h,ad]of SERI)if(eskiSeri<h&&seri().en>=h)pop(`${alev(h,120)}<h1>${ad}</h1><p>${h} günlük seri tamamlandı.</p>`,'terfi');draw()}

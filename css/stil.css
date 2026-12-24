@@ -243,3 +243,148 @@ body.home{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-a
 .home .finish button{min-height:38px;padding:6px}
 }
 @supports not (width:1cqmin){.home .halka-kutu{width:min(36vh,65vw,260px)}}
+
+/* V15: Kariyer, gösterge koleksiyonu ve ödül sahneleri */
+.rank-line,.progress-label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rank-line b{line-height:1.2}
+.lv-chip{flex:none;font-size:10px;letter-spacing:.7px;font-weight:700;padding:3px 7px;border:1px solid #7771c955;border-radius:6px;color:var(--acc);background:#8881ff12;font-variant-numeric:tabular-nums}
+.lv-chip.silver{background:#80b5e32a;color:var(--ink);border-color:#80b5e388}
+.lv-chip.advanced{background:#e6bd5724;color:var(--ink);border-color:#dfb35699}
+.lv-chip.elite{background:#ad7bff30;border-color:#ad7bffaa;color:var(--ink)}
+.xp-mini{display:flex;align-items:center;gap:8px;margin-top:5px}
+.xp-track{flex:1;min-width:0;height:7px;background:#8884;border-radius:10px;overflow:hidden}
+.xp-track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#7969ff,#cd9aff,#ffcc7b);animation:xp-fill .75s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes xp-fill{from{transform:scaleX(0)}}
+.xp-mini small{flex:none;font-size:11px;font-variant-numeric:tabular-nums}
+.home .xp-mini{margin-top:3px;gap:6px}
+.home .xp-track{height:4px}
+.home .xp-mini small{font-size:10px}
+.home .career-rank{gap:9px}
+.home #rkart .xp-track i{animation:none}
+.career-panel,.theme-panel{padding:18px}
+.career-heading{display:flex;align-items:center;gap:14px;margin-bottom:19px}
+.career-heading h2,.theme-panel h2{font-size:18px;letter-spacing:-.4px}
+.level-orb{width:65px;height:65px;flex:none;display:grid;place-items:center;font-weight:700;font-size:27px;line-height:1;color:#fff;border-radius:21px;background:radial-gradient(circle at 30% 10%,#af9bff,#6652dc 57%,#36217e);border:2px solid #bba4ff;box-shadow:inset 0 1px 8px #fff5,0 8px 20px #4c31ac30;font-variant-numeric:tabular-nums}
+.career-panel details{margin-top:16px;border-top:1px solid var(--edge);padding-top:12px}
+.career-panel summary{font-size:13px;font-weight:700;cursor:pointer}
+.xp-rules{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 8px;margin:14px 0;font-size:12px}
+.xp-rules dd{color:var(--acc);font-weight:700;text-align:right}
+.skin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.skin-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:5px;padding:9px 3px;background:var(--bg);border:1px solid var(--edge);font-size:12px;line-height:1.3;text-align:center}
+.skin-tile.selected{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.skin-tile small{font-size:10px}
+.skin-tile.skin-locked{cursor:default}
+.skin-locked .skin-preview{filter:saturate(.4);opacity:.65}
+.skin-preview{width:min(100%,87px);aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;background:repeating-conic-gradient(var(--dial-accent) 0 1deg,var(--dial-dark) 1deg 12deg);border:2px solid var(--dial-face);box-shadow:0 3px 9px #10132f29}
+.preview-face{position:absolute;inset:8%;display:grid;align-content:center;gap:2px;font-size:13px;letter-spacing:-.5px;color:var(--dial-text);border:2px solid var(--dial-accent);border-top-color:var(--dial-bright);border-radius:50%;background:radial-gradient(circle at 35% 18%,var(--dial-face),var(--dial-dark))}
+.preview-face small{color:var(--dial-bright);font-size:9px;font-weight:400}
+.skin-preview[data-variant=tech] .preview-face{border-style:dashed}
+.skin-preview[data-variant=roman] .preview-face{border:3px double var(--dial-bright)}
+.skin-preview[data-variant=crystal] .preview-face{box-shadow:inset 0 0 14px var(--dial-face)}
+.skin-preview[data-variant=pulse]{background:repeating-conic-gradient(var(--dial-accent) 0 3deg,var(--dial-dark) 3deg 22deg)}
+#volumeOut{float:right;color:var(--acc);font-weight:700}
+input[type=range]{accent-color:var(--acc);height:38px;padding:0;border:none;background:transparent}
+.themed-dial{isolation:isolate;filter:drop-shadow(0 7px 14px #14132724)}
+.themed-dial>svg{overflow:visible}
+.themed-dial .dial-bezel{fill:var(--dial-dark);stroke:var(--dial-face);stroke-width:2}
+.themed-dial .tik{stroke:var(--dial-bright);stroke-width:3;opacity:.7}
+.themed-dial .dial-inner-rim{stroke:var(--dial-accent);stroke-width:1;opacity:.45}
+.themed-dial .iz{stroke:var(--dial-face);stroke-width:5}
+.themed-dial .dolum{stroke:var(--dial-accent);stroke-width:6;filter:drop-shadow(0 0 3px var(--dial-accent))}
+.themed-dial .dial-face{fill:var(--dial-dark);stroke:var(--dial-face);stroke-width:2}
+.themed-dial .dial-detail{stroke:var(--dial-accent);stroke-width:1;stroke-dasharray:.04 .96;opacity:.6}
+.themed-dial .orta{inset:12%;border-radius:50%;color:var(--dial-text);background:radial-gradient(ellipse at 35% 15%,var(--dial-face),transparent 78%)}
+.themed-dial #yz{color:var(--dial-bright);font-size:12px;letter-spacing:1px}
+.themed-dial #big{inset:12%;width:76%;height:76%;color:var(--dial-text);background:radial-gradient(circle at 37% 16%,var(--dial-face),var(--dial-dark) 78%);border:1px solid var(--dial-accent);box-shadow:inset 0 2px 8px #fff2,0 0 22px var(--dial-face);animation:dial-breathe 3.5s ease-in-out infinite}
+.themed-dial #big small{color:var(--dial-bright)}
+.themed-dial #big svg{fill:var(--dial-bright)}
+.themed-dial #t{line-height:1.22;white-space:nowrap}
+.dial-live-dot{display:block;width:7px;height:7px;border-radius:50%;margin:0 auto 6px;background:var(--ring);box-shadow:0 0 0 4px #ffffff10,0 0 8px var(--ring);animation:live-pulse 2s ease-in-out infinite}
+@keyframes live-pulse{50%{opacity:.5;box-shadow:0 0 0 7px #ffffff08,0 0 12px var(--ring)}}
+@keyframes dial-breathe{50%{box-shadow:inset 0 2px 16px #fff3,0 0 30px var(--dial-face)}}
+.dial-glint{position:absolute;inset:3%;border-radius:50%;pointer-events:none;border-top:1px solid #fff6;transform:rotate(-35deg)}
+[data-variant=analog] .themed-dial .tik{stroke-width:5;stroke-dasharray:.12 .88}
+[data-variant=analog] .themed-dial .dial-detail{stroke-width:3;stroke-dasharray:.07 .93}
+[data-variant=crystal] .themed-dial .dial-bezel{stroke-width:4}
+[data-variant=crystal] .themed-dial .dial-detail{stroke-width:2;stroke-dasharray:.5 .5}
+[data-variant=crystal] .themed-dial .dial-inner-rim{stroke:var(--dial-bright);opacity:.85}
+[data-variant=roman] .themed-dial .tik{stroke-width:6;stroke-dasharray:.4 9.6}
+[data-variant=roman] .themed-dial .dial-inner-rim{stroke-width:3;stroke:var(--dial-bright)}
+[data-variant=roman] .themed-dial .dial-detail{stroke-width:2;stroke-dasharray:none;opacity:.4}
+[data-variant=tech] .themed-dial .tik{stroke-width:6;stroke-dasharray:1.7 1.3}
+[data-variant=tech] .themed-dial .dial-detail{stroke-width:4;stroke-dasharray:.65 .35;stroke:var(--dial-bright)}
+[data-variant=tech] .themed-dial .dial-inner-rim{stroke-dasharray:35 8}
+[data-variant=pulse] .themed-dial .tik{stroke-width:3;stroke-dasharray:2 4}
+[data-variant=pulse] .themed-dial .dial-bezel{stroke:var(--dial-accent);stroke-width:3;animation:heat-ring 2.6s ease-in-out infinite}
+@keyframes heat-ring{50%{stroke-opacity:.4}}
+#over.reward{--shine:#b9aaff;place-content:safe center;justify-items:center;gap:0;background:radial-gradient(ellipse at 50% 39%,color-mix(in srgb,var(--shine) 20%,#101125),#070a15 70%);animation:curtain-in .24s both}
+#over.reward.bilgi{background:#080c1af8}
+#over.reward.kucuk{--shine:#77e7ce}
+#over.reward.buyuk{--shine:#7de4e1}
+#over.reward.terfi{--shine:#ceafff}
+#over.reward.rekor{--shine:#ffd57f}
+#over.reward.ozel{--shine:#ff9aca}
+#over.reward.seviye{--shine:#d4a3ff}
+#over.reward.rapor{--shine:#a8c6ff}
+#over.reward-out{animation:curtain-out .15s both}
+@keyframes curtain-in{from{opacity:0}}
+@keyframes curtain-out{to{opacity:0}}
+#over.reward .reward-sheet{width:min(420px,100%);position:relative;z-index:2;border-radius:28px;padding:22px 16px 16px;background:linear-gradient(150deg,#ffffff0e,#ffffff04);border:1px solid #fff2;box-shadow:0 20px 65px #0004;animation:sheet-in .55s cubic-bezier(.17,.85,.3,1) both}
+#over.reward.bilgi .reward-sheet{animation:sheet-in .25s ease-out both}
+@keyframes sheet-in{from{transform:scale(.91) translateY(22px);opacity:0}}
+.reward-body{display:grid;justify-items:center;gap:13px;min-width:0;overflow-wrap:anywhere}
+.reward-body h1{font-size:clamp(24px,6vw,34px);color:var(--shine);margin:0;text-align:center;letter-spacing:-.9px}
+.reward-body p{font-size:14px;max-width:32ch;margin:auto;line-height:1.65}
+.reward-body>svg,.reward-body>.halka{animation:award-reveal .8s cubic-bezier(.2,1.15,.32,1) both;filter:drop-shadow(0 8px 21px color-mix(in srgb,var(--shine) 34%,transparent))}
+@keyframes award-reveal{from{transform:perspective(480px) rotateY(-105deg) scale(.32);opacity:0}65%{transform:perspective(480px) rotateY(12deg) scale(1.08)}}
+.reward-body>h1,.reward-body>p,.reward-body>.xp-mini,.reward-body>.xp-gain{animation:rise .5s .08s both}
+#over .reward-sheet>button{margin-top:22px;border:1px solid #ffffff25;border-radius:15px;min-height:48px;color:#fff;background:linear-gradient(125deg,#7b62ed,#4630aa);box-shadow:0 8px 28px #493db436}
+#over .reward-body .xp-mini{width:100%}
+#over .reward-body .xp-mini small{color:#e8e7ff}
+.ceremony{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;animation:none!important}
+.orbit-ring{position:absolute;top:40%;left:50%;width:min(90vw,440px);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--shine) 38%,transparent);transform:translate(-50%,-50%);animation:ring-enter 1s ease-out both}
+.orbit-ring.r2{width:min(108vw,550px);border-style:dashed;opacity:.5;animation:ring-enter 1.3s .07s ease-out both}
+.orbit-ring.r3{width:min(123vw,620px);opacity:.18;animation:ring-enter 1.6s .1s ease-out both}
+@keyframes ring-enter{from{transform:translate(-50%,-50%) scale(.18);opacity:0}}
+.reward-flare{position:absolute;top:40%;left:50%;width:min(84vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--shine) 28%,transparent),transparent 67%);animation:flare-open 1.5s ease-out both}
+@keyframes flare-open{from{transform:translate(-50%,-50%) scale(.2);opacity:.2}to{transform:translate(-50%,-50%) scale(1.25);opacity:.7}}
+.spark{position:absolute;top:40%;left:50%;width:7px;height:13px;border-radius:2px;background:var(--spark);animation:spark-flight 1.75s var(--delay) ease-out both}
+.spark:nth-child(2n){width:5px;height:5px;border-radius:50%}
+@keyframes spark-flight{0%{opacity:0;transform:scale(.3)}8%{opacity:1}48%{opacity:.95;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--spin)*220deg))}100%{opacity:0;transform:translate(calc(var(--dx)*1.2),calc(var(--dy) + 85px)) rotate(calc(var(--spin)*520deg))}}
+.level-celebration{display:grid;justify-items:center;gap:10px;width:100%}
+.level-hero{width:108px;height:108px;font-size:55px;border-radius:32px;border:3px solid var(--shine);box-shadow:0 0 45px #bca1ff6e,inset 0 1px 10px #fff5;animation:award-reveal .8s cubic-bezier(.2,1.15,.32,1) both}
+.level-celebration .level-caps{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--shine)}
+.xp-gain{font-weight:700;font-size:23px;color:var(--shine,#9e83ff);font-variant-numeric:tabular-nums}
+.unlock-list{display:grid;gap:7px;width:100%;padding:10px;border:1px solid #fff2;background:#ffffff07;border-radius:14px;text-align:left}
+.unlock-list>span{color:#e5dafa;font-size:11px}
+.unlock-item{display:flex;align-items:center;gap:8px;padding:5px;font-size:13px}
+.unlock-item i{width:30px;height:30px;flex:none;border:1px solid #fff4;border-radius:50%}
+.unlock-item small{margin-left:auto;color:#d1ffdd}
+@media(max-width:350px){.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xp-rules{font-size:11px}.reward-body h1{font-size:23px}}
+@media(max-height:650px){.home .career-rank small{font-size:10px}.home .rank-line b{font-size:13px}.home .lv-chip{padding:2px 5px}.home .xp-mini{margin-top:2px}.home .dial{flex-basis:117px}.home .g .c{padding:5px 8px}}
+@media(max-height:470px) and (orientation:landscape){#over .reward-sheet{padding:12px}.reward-body{gap:7px}.level-hero{width:62px;height:62px;font-size:32px;border-radius:19px}#over .reward-sheet>button{margin-top:10px}}
+[data-anim=az] *,[data-anim=az] *::after,[data-anim=az] *::before{animation:none!important;transition:none!important}
+[data-anim=az] .ceremony{display:none}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}.ceremony{display:none}}
+#splash{background:radial-gradient(ellipse at 50% 42%,#473c84,#0e1328 64%);overflow:hidden;isolation:isolate}
+#splash::before,#splash::after{content:"";position:absolute;z-index:-1;top:42%;left:50%;width:min(78vw,330px);aspect-ratio:1;border:1px solid #b6a9ff40;border-radius:50%;animation:splash-orbit 1.7s ease-out both}
+#splash::after{width:min(99vw,430px);border-style:dashed;animation-delay:.12s}
+#splash .mas{animation:splash-mascot .9s cubic-bezier(.16,1.25,.34,1) both}
+#splash h1,#splash p{animation:rise .55s .22s both}
+@keyframes splash-orbit{from{transform:translate(-50%,-50%) scale(.25);opacity:0}to{transform:translate(-50%,-50%) rotate(32deg);opacity:1}}
+@keyframes splash-mascot{from{transform:translateY(30px) scale(.55);opacity:0}65%{transform:translateY(-5px) scale(1.05)}}
+.bill-btn,.bill-tools a,#over .bill-btn{background:#6555dd;color:white;border-radius:14px;font-weight:700;padding:12px;display:block;text-decoration:none}
+#billDialog{margin:auto;padding:14px;border:1px solid var(--edge);border-radius:21px;background:var(--card);color:var(--ink);width:min(94vw,540px);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#billDialog::backdrop{background:#070c1be6}
+.bill-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.bill-head button{width:44px;padding:0}
+.bill-paper img{width:100%;display:block;border:1px solid var(--edge)}
+.bill-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px;font-size:14px}
+.bill-tools button:last-child{grid-column:1/-1}
+@media print{
+ @page{size:A4;margin:0}
+ html,body,body.home{display:block!important;margin:0!important;padding:0!important;height:auto!important;background:white!important}
+ body:has(#billDialog)>:not(#billDialog),#billDialog>:not(.bill-paper),#billDialog::backdrop{display:none!important}
+ #billDialog[open]{position:static!important;display:block!important;overflow:visible!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important}
+ .bill-paper img{width:100%;max-height:296.8mm;object-fit:contain;border:0}
+}

@@ -29,5 +29,19 @@ gecmisEkran,
 ()=>koleksiyon(),
 ()=>analiz()+takvim(),
 ()=>profilEkran()+mascotGallery()+previews()];
-let lastTab=0;function draw(){if(tab!==lastTab&&D.anim&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const dir=tab>lastTab?1:-1;$("#m").animate?.([{opacity:.2,transform:"translateX("+dir*18+"px)"},{opacity:1,transform:"none"}],{duration:290,easing:"cubic-bezier(.2,.8,.25,1)"})}if(tab!==lastTab)window.scrollTo(0,0);lastTab=tab;document.body.classList.toggle('home',tab===0);document.body.dataset.kriz='';const k=document.documentElement;k.dataset.tema=D.tema;k.dataset.anim=D.anim?'':'az';$('#m').innerHTML=EKRAN[tab]();if(tab===4)listHistory();
-$('#n').innerHTML=['Ana Sayfa','Beklemelerim','Başarımlar','Analiz'].map((a,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};secili=null;draw();window.scrollTo(0,0)">${glyph(i,23)}${a}</button>`).join('');tick()}
+let lastTab=-1,lastActive=null
+function draw(){
+ const moved=tab!==lastTab,active=!!D.aktif,modeChanged=tab===0&&lastActive!==active&&lastActive!==null,dir=tab>lastTab?1:-1
+ if(moved)window.scrollTo(0,0)
+ const root=document.documentElement,main=$('#m'),skin=DIAL_SKINS[effectiveSkin()]
+ document.body.classList.toggle('home',tab===0)
+ document.body.dataset.kriz=''
+ root.dataset.tema=D.tema;root.dataset.anim=D.anim?'':'az';root.dataset.variant=skin.variant;root.dataset.dial=effectiveSkin()
+ for(const [key,val] of Object.entries({accent:skin.accent,bright:skin.bright,dark:skin.dark,face:skin.face,text:skin.text}))root.style.setProperty('--dial-'+key,val)
+ main.innerHTML=EKRAN[tab]()
+ if(tab===4)listHistory()
+ $('#n').innerHTML=['Ana Sayfa','Beklemelerim','Başarımlar','Analiz'].map((a,i)=>`<button class="${i===tab?'on':''}" ${i===tab?'aria-current="page"':''} onclick="tab=${i};secili=null;draw()">${glyph(i,23)}${a}</button>`).join('')
+ lastTab=tab;lastActive=active
+ if((moved||modeChanged)&&motionOn())main.animate?.([{opacity:0,transform:modeChanged?'scale(.97) translateY(9px)':'translateX('+dir*18+'px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.16,1,.3,1)'})
+ tick()
+}
