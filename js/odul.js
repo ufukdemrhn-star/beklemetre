@@ -40,7 +40,7 @@ function previews(){
  return `<details class="c gallery"><summary>Ödül efektlerini dene</summary><small>Sesleri ve sahneleri kayıtlarını değiştirmeden ön izle.</small><div class="poses">${Object.entries(effects).map(([key,name])=>`<button onclick="previewReward('${key}')">${name}</button>`).join('')}</div></details>`
 }
 function previewReward(t){
- const art={kucuk:anlikIkon(0,88),buyuk:anlikIkon(5,98),terfi:icon(13,110),rekor:icon(8,96),ozel:icon(9,96)}
+ const art={kucuk:anlikIkon(0,88),buyuk:anlikIkon(A.findIndex(x=>x[0]===60),98),terfi:icon(R.findIndex(x=>x[0]===7),110),rekor:rozet(OZ.find(z=>z[0]==='rekor')[4],'#ffcf68',96),ozel:rozet(OZ.find(z=>z[0]==='cuzdan')[4],'#d9a520',96)}
  if(!effects[t])return
  let h=t==='seviye'?levelScene({level:2},{level:3,current:30,needed:200,progress:15},40):t==='rapor'?'<h1>Oturum raporu</h1><p>00:30:00 · 89,74 ₺</p><div class="xp-gain">+160 XP</div>':art[t]+'<h1>'+effects[t]+'</h1><p>Efekt ön izlemesi</p>'
  queue.push({t,h,demo:true})

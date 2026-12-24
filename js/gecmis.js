@@ -17,4 +17,4 @@ function kaydet(){const eski=secili,x=D.log.find(o=>o.bas==eski),ham=+new Date($
 if(!x||!zaman(bas)||!(sn>=0)||Math.abs(new Date($('#es').value)-son)>1000)return alert('Başlangıç, bitiş ve süre geçerli ve tutarlı olmalı.');
 const degisti=bas!=eski||sn!=x.sn;
 if(degisti&&(son>Date.now()+1000||(D.aktif&&son>D.aktif.bas)||D.log.some(o=>o.bas!=eski&&(o.bas==bas||(bas<o.bas+o.sn*1000&&son>o.bas)))))return alert('Bu aralık geleceğe taşıyor ya da başka bir oturumla çakışıyor.');
-if(degistir(d=>{const o=d.log.find(o=>o.bas==eski);if(!o)return false;if(degisti){delete o.belge;delete o.sira;delete o.indirim}Object.assign(o,{bas,sn,not});d.log.sort((a,b)=>b.bas-a.bas)})){secili=bas;alert('Kayıt güncellendi.')}draw()}
+if(degistir(d=>{const o=d.log.find(o=>o.bas==eski);if(!o)return false;if(degisti){delete o.belge;delete o.sira;delete o.indirim;delete o.bindirme}Object.assign(o,{bas,sn,not});d.log.sort((a,b)=>b.bas-a.bas)})){secili=bas;alert('Kayıt güncellendi.')}draw()}

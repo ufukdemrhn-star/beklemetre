@@ -1,6 +1,6 @@
 // Özgün kaydedilmiş efektler. Web Audio yalnızca hazır dosyaları oynatır.
-const SOUND_URLS={small:"assets/sounds/small.mp3",level:"assets/sounds/level.mp3",rank:"assets/sounds/rank.mp3",record:"assets/sounds/record.mp3"}
-const SOUND_TYPES={kucuk:'small',buyuk:'rank',terfi:'rank',rekor:'record',ozel:'record',seviye:'level',rapor:'small'}
+const SOUND_URLS={small:"assets/sounds/small.mp3",level:"assets/sounds/level.mp3",rank:"assets/sounds/rank.mp3",record:"assets/sounds/record.mp3",special:"assets/sounds/special.mp3",major:"assets/sounds/major.mp3",report:"assets/sounds/report.mp3"}
+const SOUND_TYPES={kucuk:'small',buyuk:'major',terfi:'rank',rekor:'record',ozel:'special',seviye:'level',rapor:'report'}
 let rewardAudioContext,playingReward, audioToken=0
 const decodedSounds=new Map()
 function soundBuffer(key){

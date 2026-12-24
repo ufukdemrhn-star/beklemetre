@@ -1,5 +1,6 @@
 const billAssets=['assets/logo.webp','assets/muhur.webp','assets/imza.webp']
 const billButton=x=>`<button class="bill-btn" onclick="invoiceOpen(${x.bas})">${x.belge?'Faturayı aç':'Fatura kes'}</button>`
+const billPairs=[['vize','final'],['rus salatalı döner','ayran'],['maddi hasar','manevi hasar'],['bu yoktu','içimden geldi']]
 const billDiscounts=['Öğrenci Mağduriyet İndirimi','Arkadaşlık Hukuku Muafiyeti','Vicdani İndirim','Ekonomik Af İndirimi','Bir Kereliğine Affetme İndirimi','Dostluk Teşvik Paketi']
 function billAmounts(base){
  const fees=[20,25,40,60].map(p=>Math.floor((base*p+50)/100))
@@ -12,7 +13,7 @@ function billData(x){
  const money=n=>tl(n/100)
  const date=t=>new Date(t).toLocaleDateString('tr-TR',{year:'numeric',month:'2-digit',day:'2-digit'})
  const dt=t=>date(t)+' · '+new Date(t).toLocaleTimeString('tr-TR',{hour12:false})
- return {id:'BKL-'+new Date(x.belge).getFullYear()+'-'+String(x.sira).padStart(6,'0'),date:date(x.belge),start:dt(x.bas),end:dt(x.bas+x.sn*1000),state:x.geldi?'Nihayet geldi':'Vazgeçildi',duration:sure(x.sn),price:tl(rate(x)*3600),base:money(a.base),fees:a.fees.map(money),subtotal:money(a.subtotal),discount:money(a.discount),label:billDiscounts[x.indirim??0],total:money(a.net),saved:money(a.saved)}
+ return {id:'BKL-'+new Date(x.belge).getFullYear()+'-'+String(x.sira).padStart(6,'0'),date:date(x.belge),start:dt(x.bas),end:dt(x.bas+x.sn*1000),state:x.geldi?'Nihayet geldi':'Vazgeçildi',duration:sure(x.sn),price:tl(rate(x)*3600),base:money(a.base),fees:a.fees.map(money),feeLabels:['KDV','ÖTV',...billPairs[x.bindirme??0]],subtotal:money(a.subtotal),discount:money(a.discount),label:billDiscounts[x.indirim??0],total:money(a.net),saved:money(a.saved)}
 }
 function issueBill(d,bas){
  const x=d.log.find(o=>o.bas===bas)
@@ -20,6 +21,9 @@ function issueBill(d,bas){
  if(!x.belge){
   d.sonNo=d.log.reduce((n,o)=>Math.max(n,o.sira||0),d.sonNo||0)+1
   x.sira=d.sonNo;x.belge=Date.now()
+  const prev=d.log.reduce((a,o)=>o!==x&&o.belge&&(!a||o.sira>a.sira)?o:a,null)
+  const options=billPairs.map((_,i)=>i).filter(i=>!prev||i!==(prev.bindirme??0))
+  x.bindirme=options[Math.floor(Math.random()*options.length)]
  }
  if(!Number.isInteger(x.indirim)){
   const last=d.log.reduce((a,o)=>o!==x&&Number.isInteger(o.indirim)&&(!a||o.sira>a.sira)?o:a,null)
@@ -58,7 +62,7 @@ function billDraw(c,b,[logo,seal,sign]){
   txt(h,x,460,18,w,700,'white',a);txt(v,x,509,19,w,700,black,a)
  })
  box(46,526,748,1,navy)
- ;['KDV','ÖTV','Vize','Final'].forEach((label,i)=>{
+ ;b.feeLabels.forEach((label,i)=>{
   const y=554+i*37
   txt(label,60,y,18,330,400,gray)
   txt('%'+[20,25,40,60][i],610,y,18,98,400,gray,'right')

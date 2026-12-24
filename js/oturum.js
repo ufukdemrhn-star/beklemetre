@@ -10,7 +10,7 @@ const afterXP=xpInfo(),earned=Math.max(0,afterXP.xp-beforeXP.xp);
 pop(`<h1>Oturum raporu</h1><p>${sure(sn)}<br>Ekonomik kayıp: ${tl(sn*rate(a))}<br>${geldi?'Beklenen kişi teşrif etti.':'Oturumdan vazgeçildi.'}</p><div class="xp-gain">+${numberTR(earned)} XP</div>${xpMini(afterXP)}${billButton(a)}`,'rapor');
 if(afterXP.level>beforeXP.level)pop(levelScene(beforeXP,afterXP,earned),'seviye');
 rekorOdul(eskiR);
-const durum=ozelDurum(),yeni=OZ.filter(z=>!once[z[0]]&&durum[z[0]]);if(yeni.length)pop(`<div class="halka">${yeni.map(z=>rozet(z[4],'#d9a520',80)).join('')}</div><h1>${yeni.length>1?yeni.length+' özel başarım':yeni[0][1]}</h1><p>${yeni.map(z=>z[1]).join(', ')}</p>`,'ozel');
+const durum=ozelDurum(),yeni=OZ.filter(z=>!once[z[0]]&&durum[z[0]]);if(yeni.length)pop(`<div class="halka">${yeni.map(z=>rozet(z[4],'#d9a520',80)).join('')}</div><h1>${yeni.length>1?yeni.length+' özel başarım':yeni[0][1]}</h1><p>${yeni.map(z=>z[1]+(z[5]?'<br>'+z[5]:'' )).join('<br><br>')}</p>`,'ozel');
 for(const[h,ad]of SERI)if(eskiSeri<h&&seri().en>=h)pop(`${alev(h,120)}<h1>${ad}</h1><p>${h} günlük seri tamamlandı.</p>`,'terfi');draw()}
 const bul=(d,b)=>d.log.findIndex(x=>x.bas==b);
 function sil(b){if(confirm('Bu kayıt silinsin mi?')){degistir(d=>{const i=bul(d,b);if(i<0)return false;d.log.splice(i,1)});draw()}}

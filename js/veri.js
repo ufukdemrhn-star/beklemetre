@@ -1,6 +1,6 @@
 // Tek veri kapısı: doğrulama, taşıma, kayıt, yedek
 const ANAHTAR='bm';
-const bos=()=>({surum:4,sonNo:0,maas:35000,saat:45,ses:true,ad:'',foto:'',tema:'sistem',sayacTema:'midnight',sesSeviyesi:75,titresim:true,anim:true,uyari:true,fiyat:{},log:[],aktif:null});
+const bos=()=>({surum:5,sonNo:0,maas:35000,saat:45,ses:true,ad:'',foto:'',tema:'sistem',sayacTema:'midnight',sesSeviyesi:75,titresim:true,anim:true,uyari:true,fiyat:{},log:[],aktif:null});
 let D=bos(),salt=false;
 const sayi=(v,min,max)=>typeof v=='number'&&Number.isFinite(v)&&v>=min&&v<=max;
 const ucret=x=>sayi(x.maas,1,1e8)&&sayi(x.saat,.1,168);
@@ -20,8 +20,14 @@ if(kati){
  if(d.aktif&&(d.aktif.bas>now||d.aktif.bas<end||d.aktif.bas===last))return null
 }
 const v=bos();if(Number.isSafeInteger(d.sonNo)&&d.sonNo>=0)v.sonNo=d.sonNo;if(sayi(d.maas,1,1e8))v.maas=d.maas;if(sayi(d.saat,.1,168))v.saat=d.saat;v.ses=d.ses!==false;for(const k of ['titresim','anim','uyari'])v[k]=d[k]!==false;if(typeof d.ad=='string')v.ad=d.ad.slice(0,30);if(['acik','koyu'].includes(d.tema))v.tema=d.tema;if(typeof d.sayacTema==='string'&&Object.prototype.hasOwnProperty.call(DIAL_SKINS,d.sayacTema))v.sayacTema=d.sayacTema;if(sayi(d.sesSeviyesi,0,100))v.sesSeviyesi=Math.round(d.sesSeviyesi);if(typeof d.foto=='string'&&d.foto.length<2e5&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.foto))v.foto=d.foto;v.fiyat={};for(const k of ['kahve','yemek','benzin'])if(sayi(d.fiyat?.[k],1,1e6))v.fiyat[k]=d.fiyat[k];
-v.log=d.log.filter(kayitMi).map(x=>({bas:x.bas,sn:x.sn,maas:x.maas,saat:x.saat,geldi:x.geldi!==false,...(zaman(x.belge)&&Number.isSafeInteger(x.sira)&&x.sira>0?{belge:x.belge,sira:x.sira,indirim:Number.isInteger(x.indirim)&&x.indirim>=0&&x.indirim<6?x.indirim:undefined}:{}),not:typeof x.not=='string'?x.not.slice(0,300):''}));
+v.log=d.log.filter(kayitMi).map(x=>({bas:x.bas,sn:x.sn,maas:x.maas,saat:x.saat,geldi:x.geldi!==false,...(zaman(x.belge)&&Number.isSafeInteger(x.sira)&&x.sira>0?{belge:x.belge,sira:x.sira,bindirme:Number.isInteger(x.bindirme)&&x.bindirme>=0&&x.bindirme<4?x.bindirme:0,indirim:Number.isInteger(x.indirim)&&x.indirim>=0&&x.indirim<6?x.indirim:undefined}:{}),not:typeof x.not=='string'?x.not.slice(0,300):''}));
 v.sonNo=v.log.reduce((n,x)=>Math.max(n,x.sira||0),v.sonNo);const a=d.aktif;if(aktifMi(a))v.aktif={r:sayi(a.r,0,R.length-1)?Math.floor(a.r):undefined,bas:a.bas,maas:a.maas,saat:a.saat,n:sayi(a.n,0,A.length)?Math.floor(a.n):0};
+if(v.aktif&&(d.surum??0)<5){
+ const n=Math.max(0,Math.min(A_V18.length,Math.floor(Number(a.n)||0)));
+ const r=Number.isInteger(a.r)?Math.max(0,Math.min(R_V18.length-1,a.r)):null;
+ v.aktif.n=n?A.filter(x=>x[0]<=A_V18[n-1]).length:0;
+ if(r!==null)v.aktif.r=R.findIndex(x=>x[0]===R_V18[r]);
+}
 if(kati&&v.aktif){
  const elapsed=gecen(a.bas)
  v.aktif.n=Math.min(v.aktif.n,A.filter(x=>elapsed>=x[0]*60).length)

@@ -1,4 +1,4 @@
-# Beklemetre 17
+# Beklemetre 19
 
 Mobil öncelikli bekleme takipçisi. Bu sürüm mevcut geçmiş koruma, takvim, analiz, rozet ve sayaç özelliklerine kariyer puanı, dokuz sayaç teması ve özgün ses efektleri ekler.
 
@@ -17,3 +17,7 @@ PWA için bu dizini HTTPS üzerinden bütün olarak yayınlayın. Mevcut uygulam
 Node.js 24 ile `node tests/check.cjs` çalıştırın. Gerçek cihazdaki ses ve animasyon davranışı cihaz testi gerektirir.
 Fatura kes düğmesi oturum raporunda ve Beklemelerim ayrıntılarında bulunur. Tarih ve numara ilk oluşturmada kaydedilir. Zamanı değiştirilen kayıt için yeni belge oluşturulur. Numaralar cihazdaki kayıtlar için yereldir. Bu belgeler mizah amaçlıdır.
 V17: Dört ek tutar ayrı ayrı hizmet bedelinden hesaplanır ve kuruşa yuvarlanır. Ara toplama %60 indirim uygulanır. Önceki sürümün belgeleri açıldığında yeni şablonda hesaplanır.
+
+V18: Dört sabit bağlama çifti, fatura oluşturulurken rastgele seçilir ve kaydedilir. KDV, ÖTV, %40, %60 ve indirim hesapları aynı kalır. Eski belgelerde vize/final korunur. Yedi farklı ödül ve rapor sesi, Profil > Ödül efektlerini dene bölümünden ön izlenebilir.
+
+V19: 21 rütbe, 21 anlık başarım, 21 özel rozet. Önceki aktif oturumların eşik sayaçları süreye göre taşınır. XP geçmişten yeniden hesaplandığında artabilir.

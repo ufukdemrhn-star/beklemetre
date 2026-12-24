@@ -25,10 +25,10 @@ let raw=JSON.stringify(dataset),fail=true
 const localStorage={getItem:()=>raw,setItem:(k,v)=>{if(fail)throw Error();raw=v}},alert=()=>{}
 assert(!degistir(d=>d.log=[]));assert.equal(D.log.length,1)
 fail=false
-const active={...row,bas:Date.now()-301000,n:1,r:0}
+const active={...row,bas:Date.now()-301000,n:3,r:0}
 raw=JSON.stringify({...dataset,aktif:active})
 D={...dataset,aktif:{...active,n:0}}
-tick();assert.equal(D.aktif.n,1);assert.equal(queue.length,0)
+tick();assert.equal(D.aktif.n,3);assert.equal(queue.length,0)
 const document={hidden:true};sayac();assert.equal(sayacNo,undefined)
 document.hidden=false;D.aktif=null;sayac();assert.equal(sayacNo,undefined)
 console.log('PASS')
@@ -54,12 +54,12 @@ D=bos()
 assert.equal(xpInfo().xp,0)
 assert.equal(xpInfo().level,1)
 assert.equal(xpInfo([{sn:59}]).xp,0)
-assert.equal(xpInfo([{sn:300}]).xp,50)
-assert.equal(xpInfo([{sn:1800}]).xp,160)
-assert.equal(xpInfo([{sn:3600}]).xp,250)
+assert.equal(xpInfo([{sn:300}]).xp,90)
+assert.equal(xpInfo([{sn:1800}]).xp,270)
+assert.equal(xpInfo([{sn:3600}]).xp,410)
 assert.equal(xpInfo([{sn:3600}]).level,3)
-assert.equal(xpInfo([{sn:300},{sn:300}]).xp,80)
-assert.equal(xpInfo([{sn:1800},{sn:1800}]).parts.milestones,80)
+assert.equal(xpInfo([{sn:300},{sn:300}]).xp,120)
+assert.equal(xpInfo([{sn:1800},{sn:1800}]).parts.milestones,140)
 assert.equal(xpAtLevel(2),100)
 assert.equal(xpAtLevel(3),250)
 assert.equal(xpAtLevel(5),700)
@@ -74,7 +74,7 @@ assert.equal(Object.keys(DIAL_SKINS).length,9)
 assert(themePanel().includes('Seviye 8'))
 assert(levelScene({level:2},xpInfo(),100).includes('Aurora'))
 assert(!levelScene({level:2},xpInfo(),100).includes('Royal'))
-assert(careerPanel().includes('250 toplam XP'))
+assert(careerPanel().includes('410 toplam XP'))
 assert(anaEkran().includes('Sev. 3'))
 assert(!read('js/odul.js').includes('createOscillator'))
 assert(!read('js/sesler.js').includes('createOscillator'))
@@ -91,10 +91,10 @@ D.aktif.n=4
 bitir(true)
 assert(!D.aktif)
 assert.equal(D.log.length,1)
-assert.equal(xpInfo().level,2)
-assert(events.some(x=>x.t==='rapor'&&x.h.includes('+160 XP')))
-assert(events.some(x=>x.t==='seviye'&&x.h.includes('Seviye 1 → 2')))
-assert(!events.some(x=>x.t==='seviye'&&x.h.includes('Aurora')))
+assert.equal(xpInfo().level,3)
+assert(events.some(x=>x.t==='rapor'&&x.h.includes('+270 XP')))
+assert(events.some(x=>x.t==='seviye'&&x.h.includes('Seviye 1 → 3')))
+assert(events.some(x=>x.t==='seviye'&&x.h.includes('Aurora')))
 selectSkin('royal');assert.equal(D.sayacTema,'midnight')
 selectSkin('ice');assert.equal(D.sayacTema,'ice')
 console.log('V15 XP, theme unlock, migration, actual session completion and assets passed')
@@ -121,3 +121,48 @@ for(let n=0;n<100000;n++){
  const v=billAmounts(n)
  assert(v.saved>=0 && v.net+v.discount===v.subtotal)
 }
+assert.equal(billPairs.length,4)
+for(let i=0;i<4;i++){
+ const x={...sample.log[0],bindirme:i}
+ const text=billData(x)
+ assert.deepEqual(text.feeLabels.slice(2),billPairs[i])
+ assert.equal(text.total,'131,93 ₺')
+ assert.equal(text.saved,'2,69 ₺')
+ assert.equal(temizle({...sample,log:[x]},true).log[0].bindirme,i)
+}
+assert.notEqual(copy.log[0].bindirme,copy.log[1].bindirme)
+assert.deepEqual(billData({...sample.log[0],bindirme:undefined}).feeLabels,['KDV','ÖTV','vize','final'])
+console.log('V18 paired fee labels and unchanged calculations passed')
+assert.equal(new Set([SOUND_TYPES.kucuk,SOUND_TYPES.terfi,SOUND_TYPES.rekor,SOUND_TYPES.ozel]).size,4)
+assert.equal(new Set(Object.values(SOUND_TYPES)).size,Object.keys(SOUND_TYPES).length)
+assert.equal(new Set(Object.values(SOUND_URLS)).size,7)
+console.log('V18 distinct sound routes passed')
+assert.equal(A.length,21);assert.equal(R.length,21);assert.equal(OZ.length,21);
+assert.equal(AS.length,A.length);assert.equal(AMB.length,R.length)
+for(let i=0;i<R.length;i++){assert(!/undefined|NaN/.test(icon(i)));assert(AMB[i])}
+for(let i=0;i<A.length;i++)assert(!/undefined|NaN/.test(anlikIkon(i,96)))
+for(const [threshold,name] of [[.25,'Enayi Adayı'],[.75,'Stajyer Mağdur'],[2,'Tescilli Enayi'],[4.5,'Kadrolu Mağdur'],[7,'Bekleme Bakanı']]){
+ assert.equal(R[rank(threshold*3600)][1],name)
+ assert.notEqual(R[rank(threshold*3600-1)][1],name)
+}
+const oldActive={...bos(),surum:4,log:[],aktif:{bas:Date.now()-3605000,maas:35000,saat:45,n:6,r:2}}
+const migrated=temizle(oldActive,true)
+assert.equal(migrated.aktif.n,A.filter(x=>x[0]<=60).length)
+assert.equal(R[migrated.aktif.r][1],'Sabırlı Vatandaş')
+assert.equal(migrated.aktif.bas,oldActive.aktif.bas)
+assert.deepEqual(temizle(migrated,true),migrated)
+const sess=(bas,sn,geldi=true)=>({bas,sn,maas:35000,saat:45,geldi})
+const t0=new Date(2026,11,20,12,0).getTime()
+D={...bos(),log:[sess(t0,600),sess(t0+20*60000,120),sess(t0+864e5,3600)]}
+let unlocked=ozelDurum()
+for(const k of ['cuzdan','ogle','yine','akillan','dakik'])assert(unlocked[k],k)
+assert.equal(unlocked.ogle,t0+600000)
+assert.equal(unlocked.yine,t0+20*60000)
+assert.equal(unlocked.dakik,t0+22*60000)
+D={...bos(),log:[sess(t0,599,false),sess(t0+7200000,59,true)]}
+unlocked=ozelDurum()
+for(const k of ['cuzdan','ogle','yine','akillan','dakik'])assert(!unlocked[k],k)
+D={...bos(),log:[sess(new Date(2026,11,20,23,58).getTime(),240)]}
+assert(ozelDurum().akillan)
+for(let i=0;i<3;i++){kol=i;const html=koleksiyon();assert(!/undefined|NaN/.test(html));assert(html.includes(' / 21 açık'))}
+console.log('V19 15 new rewards, all icons, exact thresholds, historical unlocks and active migration passed')
